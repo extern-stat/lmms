@@ -441,7 +441,7 @@ void TimeLineWidget::contextMenuEvent(QContextMenuEvent* event)
 		action->setCheckable(true);
 		if (loopMode == mode) { action->setChecked(true); }
 	};
-	addLoopModeAction(tr("Dual-button"), "dual");
+	addLoopModeAction(tr("Dual button"), "dual");
 	addLoopModeAction(tr("Grab closest"), "closest");
 	addLoopModeAction(tr("Handles"), "handles");
 

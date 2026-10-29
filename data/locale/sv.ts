@@ -13717,7 +13717,7 @@ Skift-klicka för att öppna tonen i automationsredigeraren</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="273"/>
-        <source>Dual-button</source>
+        <source>Dual button</source>
         <translation>Båda musknappar</translation>
     </message>
     <message>
@@ -15274,7 +15274,7 @@ Latens: %2 ms</translation>
     </message>
     <message>
         <location filename="../../src/gui/editors/TimeLineWidget.cpp" line="444"/>
-        <source>Dual-button</source>
+        <source>Dual button</source>
         <translation>Båda musknappar</translation>
     </message>
     <message>

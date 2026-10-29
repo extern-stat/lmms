@@ -13720,7 +13720,7 @@ Pulsa Shift+Clic para abrir la nota en el Editor de Automatización</translation
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="273"/>
-        <source>Dual-button</source>
+        <source>Dual button</source>
         <translation>Botón dual</translation>
     </message>
     <message>
@@ -15277,7 +15277,7 @@ Asegúrate de tener al menos permisos de lectura sobre este archivo e inténtalo
     </message>
     <message>
         <location filename="../../src/gui/editors/TimeLineWidget.cpp" line="444"/>
-        <source>Dual-button</source>
+        <source>Dual button</source>
         <translation>Botón dual</translation>
     </message>
     <message>

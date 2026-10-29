@@ -13733,7 +13733,7 @@ Shift-click to open the note in Automation Editor</source>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="273"/>
-        <source>Dual-button</source>
+        <source>Dual button</source>
         <translation>Двухкнопочный</translation>
     </message>
     <message>
@@ -15290,7 +15290,7 @@ Latency: %2 ms</source>
     </message>
     <message>
         <location filename="../../src/gui/editors/TimeLineWidget.cpp" line="444"/>
-        <source>Dual-button</source>
+        <source>Dual button</source>
         <translation>Двухкнопочный</translation>
     </message>
     <message>
