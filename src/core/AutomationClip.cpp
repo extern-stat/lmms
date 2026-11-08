@@ -1040,10 +1040,19 @@ void AutomationClip::connectedModelDestroyed(jo_id_t id)
 	// clip of the destroyed object
 	m_idsToResolve.push_back(id);
 
-	std::erase_if(m_connections, [id](const AutomatableModel::Connection& conn) {
-		assert(conn.model() != nullptr);
-		return conn.model()->id() == id;
-	});
+	for (auto connIt = m_connections.begin(); connIt != m_connections.end(); connIt++)
+	{
+		auto conn = *connIt;
+		Q_ASSERT(conn.model() != nullptr);
+		if (conn.model->id() == id)
+		{
+			//Assign to connIt so that this loop work even break; is removed.
+			connIt = m_connections.erase(connIt);
+
+			Engine::getSong()->removeOldAutomatedValue(conn.model());
+			break;
+		}
+	}
 
 	emit dataChanged();
 }
