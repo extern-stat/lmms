@@ -1044,7 +1044,7 @@ void AutomationClip::connectedModelDestroyed(jo_id_t id)
 	{
 		auto conn = *connIt;
 		Q_ASSERT(conn.model() != nullptr);
-		if (conn.model->id() == id)
+		if (conn.model()->id() == id)
 		{
 			//Assign to connIt so that this loop work even break; is removed.
 			connIt = m_connections.erase(connIt);
