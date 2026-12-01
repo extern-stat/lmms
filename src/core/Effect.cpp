@@ -59,10 +59,10 @@ Effect::Effect(const Plugin::Descriptor* desc, Model* parent,
 
 void Effect::saveSettings(QDomDocument& doc, QDomElement& thisElement)
 {
-	m_enabledModel.saveSettings( doc, thisElement, "on" );
-	m_wetDryModel.saveSettings( doc, thisElement, "wet" );
-	m_autoQuitModel.saveSettings( doc, thisElement, "autoquit" );
-	controls()->saveState( doc, thisElement );
+	m_enabledModel.saveSettings(doc, thisElement, "on");
+	m_wetDryModel.saveSettings(doc, thisElement, "wet");
+	m_autoQuitModel.saveSettings(doc, thisElement, "autoquit");
+	controls()->saveState(doc, thisElement);
 }
 
 
@@ -148,7 +148,6 @@ bool Effect::processAudioBuffer(AudioBuffer& inOut)
 
 
 
-
 Effect* Effect::instantiate(const QString& pluginName,
 	Model* parent,
 	Descriptor::SubPluginFeatures::Key* key)
@@ -167,6 +166,77 @@ Effect* Effect::instantiate(const QString& pluginName,
 	delete p;
 
 	return nullptr;
+}
+
+
+
+QDomElement Effect::savePresetState(QDomDocument& doc, QDomElement& parent)
+{
+	QDomElement effectElement = saveState(doc, parent);
+	const auto pluginName = QString::fromUtf8(descriptor()->name);
+
+	// These attributes are added to ensure proper preset are applied to proper effects
+	effectElement.setAttribute("name", pluginName);
+	effectElement.setAttribute("pluginname", pluginName);
+	effectElement.setAttribute("displayname", displayName());
+
+	// Set every guivisible in vsteffectcontrols to 1.
+	const auto vstControls = effectElement.elementsByTagName("vsteffectcontrols");
+	for (int i = 0; i < vstControls.size(); ++i)
+	{
+		vstControls.at(i).toElement().setAttribute("guivisible", 1);
+	}
+
+	effectElement.appendChild(key().saveXML(doc));
+	return effectElement;
+}
+
+
+
+void Effect::restorePresetState(const QDomElement& effectElement)
+{
+	auto state = effectElement;
+
+	// Set every guivisible in vsteffectcontrols to 1.
+	const auto vstControls = effectElement.elementsByTagName("vsteffectcontrols");
+	for (int i = 0; i < vstControls.size(); ++i)
+	{
+		vstControls.at(i).toElement().setAttribute("guivisible", 1);
+	}
+
+	restoreState(state);
+}
+
+
+
+Effect* Effect::createFromPresetState(
+	const QDomElement& effectElement,
+	EffectChain* parent)
+{
+	auto pluginName = effectElement.attribute("name");
+	if (pluginName.isEmpty())
+	{
+		// Presets saved by the earlier implementation used pluginname.
+		pluginName = effectElement.attribute("pluginname");
+	}
+
+	if (pluginName.isEmpty())
+	{
+		return nullptr;
+	}
+
+	const auto keyElement = effectElement.firstChildElement("key");
+	EffectKey key(keyElement);
+
+	auto effect = instantiate(pluginName, parent, &key);
+	if (effect == nullptr || !effect->isOkay())
+	{
+		delete effect;
+		return nullptr;
+	}
+
+	effect->restorePresetState(effectElement);
+	return effect;
 }
 
 

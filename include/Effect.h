@@ -144,7 +144,26 @@ public:
 		Model* parent,
 		Descriptor::SubPluginFeatures::Key* key);
 
+	/**
+	 * A saveState equivalent for effect presets.
+	 * Saves all the necessary preset metadata.
+	 */
+	QDomElement savePresetState(QDomDocument& doc, QDomElement& parent);
 
+	/**
+	 * A restoreState equivalent for effect presets.
+	 * TODO: This method is used only to set guivisible in all instances
+	 *       of vsteffectcontrols to 1. Remove this as soon as you figure out
+	 *       why the VST display is broken when guivisible is set to 0.
+	 */
+	void restorePresetState(const QDomElement& effectElement);
+
+	/**
+	 * Instantiate an Effect object based on effectElement and
+	 * and apply the effect to the provided parent effect chain.
+	 * If it can't be instantiated, returns nullptr.
+	 */
+	static Effect* createFromPresetState(const QDomElement& effectElement, EffectChain* parent);
 
 protected:
 	enum class ProcessStatus
